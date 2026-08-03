@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales / POS — Wholesale Management System</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+  <style>
+    .pos-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 1000px) { .pos-layout { grid-template-columns: 1fr; } }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; max-height: 480px; overflow-y: auto; }
+    .product-tile { background: #fff; border: 1px solid var(--color-border); border-radius: 8px; padding: 12px; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+    .product-tile:hover { border-color: var(--color-primary); box-shadow: 0 4px 12px -4px rgba(37,99,235,0.25); }
+    .product-tile .p-name { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+    .product-tile .p-price { color: var(--color-primary); font-weight: 700; font-size: 13.5px; }
+    .product-tile .p-stock { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
+    .product-tile.disabled { opacity: 0.45; cursor: not-allowed; }
+    .cart-row { display: grid; grid-template-columns: 1.6fr 60px 80px 30px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--color-border); font-size: 13px; }
+    .cart-row input { width: 100%; padding: 5px 7px; border: 1px solid var(--color-border); border-radius: 6px; font-size: 12.5px; }
+    .cart-remove { background: none; border: none; color: var(--color-error); cursor: pointer; font-size: 16px; }
+    .totals-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13.5px; }
+    .totals-row.grand { font-weight: 700; font-size: 16px; border-top: 1px solid var(--color-border); padding-top: 10px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <main class="main-content">
+    <div class="page-body">
+      <div class="page-header">
+        <div>
+          <h2>Sales / POS</h2>
+          <p>Search products, build a cart, and complete a sale.</p>
+        </div>
+      </div>
+
+      <div id="page-alert" class="alert"></div>
+
+      <div class="pos-layout">
+        <div class="card">
+          <input type="text" id="product-search" placeholder="Search products by name or SKU..." style="width:100%; padding:9px 12px; border:1px solid var(--color-border); border-radius:8px; font-size:13.5px;" />
+          <div class="product-grid" id="product-grid"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Cart</h3>
+
+          <div class="form-group">
+            <label for="customer-select">Customer</label>
+            <select id="customer-select"><option value="">Walk-in Customer</option></select>
+          </div>
+
+          <div id="cart-container">
+            <p class="text-muted" id="empty-cart-msg">Cart is empty. Click a product to add it.</p>
+          </div>
+
+          <hr style="margin: 14px 0; border: none; border-top: 1px solid var(--color-border);" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="discount-input">Discount</label>
+              <input type="number" id="discount-input" step="0.01" min="0" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="tax-input">Tax</label>
+              <input type="number" id="tax-input" step="0.01" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="payment-method-select">Payment Method</label>
+              <select id="payment-method-select">
+                <option value="cash">Cash</option>
+                <option value="card">Card</option>
+                <option value="upi">UPI</option>
+                <option value="bank_transfer">Bank Transfer</option>
+                <option value="credit">Credit</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="paid-input">Paid Amount</label>
+              <input type="number" id="paid-input" step="0.01" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="totals-row"><span>Subtotal</span><span id="subtotal-display">₹0.00</span></div>
+          <div class="totals-row"><span>Due Amount</span><span id="due-display">₹0.00</span></div>
+          <div class="totals-row grand"><span>Total</span><span id="total-display">₹0.00</span></div>
+
+          <button class="btn btn-primary" id="complete-sale-btn" style="width:100%; margin-top:14px;">Complete Sale</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3 style="margin-top:0;">Recent Sales</h3>
+        <div id="sales-list">
+          <p class="text-muted">Loading...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/layout.js"></script>
+  <script>
+    requireAuth(["admin", "manager", "sales_staff"]);
+    renderLayout({ title: "Sales / POS", active: "/sales.html" });
+  </script>
+  <script src="/static/js/sales.js"></script>
+</body>
+</html>

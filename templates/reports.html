@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports — Wholesale Management System</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+  <style>
+    .report-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .report-tab { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--color-border); background: #fff; font-size: 13px; cursor: pointer; }
+    .report-tab.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+  </style>
+</head>
+<body>
+  <main class="main-content">
+    <div class="page-body">
+      <div class="page-header">
+        <div>
+          <h2>Reports</h2>
+          <p>Filter by date range and drill into business performance.</p>
+        </div>
+      </div>
+
+      <div id="page-alert" class="alert"></div>
+
+      <div class="toolbar">
+        <input type="date" id="date-from" title="From date" />
+        <input type="date" id="date-to" title="To date" />
+        <select id="period-select">
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+          <option value="yearly">Yearly</option>
+        </select>
+        <button class="btn btn-primary" id="apply-filters-btn">Apply</button>
+      </div>
+
+      <div class="report-tabs">
+        <button class="report-tab active" data-tab="sales">Sales</button>
+        <button class="report-tab" data-tab="purchases">Purchases</button>
+        <button class="report-tab" data-tab="profit-loss">Profit &amp; Loss</button>
+        <button class="report-tab" data-tab="products">Product Performance</button>
+        <button class="report-tab" data-tab="customers">Top Customers</button>
+        <button class="report-tab" data-tab="suppliers">Suppliers</button>
+        <button class="report-tab" data-tab="expenses">Expenses</button>
+      </div>
+
+      <div class="table-wrap" id="report-output">
+        <p class="text-muted" style="padding:20px;">Loading...</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/layout.js"></script>
+  <script>
+    requireAuth(["admin", "manager"]);
+    renderLayout({ title: "Reports", active: "/reports.html" });
+  </script>
+  <script src="/static/js/reports.js"></script>
+</body>
+</html>

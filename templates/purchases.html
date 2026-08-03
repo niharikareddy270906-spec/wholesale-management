@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purchases — Wholesale Management System</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+  <style>
+    .purchase-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 1000px) { .purchase-layout { grid-template-columns: 1fr; } }
+    .item-row { display: grid; grid-template-columns: 2fr 90px 110px 100px 34px; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .item-row select, .item-row input { padding: 7px 9px; border: 1px solid var(--color-border); border-radius: 6px; font-size: 13px; }
+    .item-remove { background: none; border: none; color: var(--color-error); cursor: pointer; font-size: 16px; }
+    .totals-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13.5px; }
+    .totals-row.grand { font-weight: 700; font-size: 15px; border-top: 1px solid var(--color-border); padding-top: 10px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <main class="main-content">
+    <div class="page-body">
+      <div class="page-header">
+        <div>
+          <h2>Purchases</h2>
+          <p>Record incoming stock from your suppliers.</p>
+        </div>
+      </div>
+
+      <div id="page-alert" class="alert"></div>
+
+      <div class="purchase-layout">
+        <div class="card">
+          <h3 style="margin-top:0;">New Purchase</h3>
+
+          <div class="form-group">
+            <label for="supplier-select">Supplier *</label>
+            <select id="supplier-select"><option value="">Select a supplier...</option></select>
+          </div>
+
+          <div id="items-container"></div>
+          <button class="btn btn-secondary btn-sm" id="add-item-btn" type="button">+ Add Item</button>
+
+          <hr style="margin: 18px 0; border: none; border-top: 1px solid var(--color-border);" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="discount-input">Discount</label>
+              <input type="number" id="discount-input" step="0.01" min="0" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="tax-input">Tax</label>
+              <input type="number" id="tax-input" step="0.01" min="0" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="paid-input">Paid Amount</label>
+              <input type="number" id="paid-input" step="0.01" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="totals-row"><span>Subtotal</span><span id="subtotal-display">₹0.00</span></div>
+          <div class="totals-row"><span>Due Amount</span><span id="due-display">₹0.00</span></div>
+          <div class="totals-row grand"><span>Total</span><span id="total-display">₹0.00</span></div>
+
+          <button class="btn btn-primary" id="save-purchase-btn" style="width:100%; margin-top:14px;">Save Purchase</button>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Recent Purchases</h3>
+          <div id="purchases-list">
+            <p class="text-muted">Loading...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/layout.js"></script>
+  <script>
+    requireAuth(["admin", "manager"]);
+    renderLayout({ title: "Purchases", active: "/purchases.html" });
+  </script>
+  <script src="/static/js/purchases.js"></script>
+</body>
+</html>

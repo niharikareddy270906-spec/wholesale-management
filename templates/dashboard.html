@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Wholesale Management System</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+  <style>
+    .dashboard-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; margin-top: 4px; }
+    @media (max-width: 1000px) { .dashboard-grid { grid-template-columns: 1fr; } }
+    .activity-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--color-border); font-size: 13px; }
+    .activity-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <main class="main-content">
+    <div class="page-body">
+      <div class="page-header">
+        <div>
+          <h2>Dashboard</h2>
+          <p>Overview of your wholesale business.</p>
+        </div>
+      </div>
+
+      <div id="page-alert" class="alert"></div>
+
+      <div class="stat-grid" id="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Sales</div>
+          <div class="stat-value" id="stat-total-sales">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Purchases</div>
+          <div class="stat-value" id="stat-total-purchases">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Net Profit</div>
+          <div class="stat-value" id="stat-net-profit">—</div>
+          <div class="stat-sub">Sales − Purchases − Expenses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Low Stock Products</div>
+          <div class="stat-value" id="stat-low-stock">—</div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Products</div>
+          <div class="stat-value" id="stat-products">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Customers</div>
+          <div class="stat-value" id="stat-customers">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Suppliers</div>
+          <div class="stat-value" id="stat-suppliers">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Out of Stock</div>
+          <div class="stat-value" id="stat-out-of-stock">—</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h3 style="margin-top:0;">Sales — Last 14 Days</h3>
+          <canvas id="sales-chart" height="110"></canvas>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Recent Sales</h3>
+          <div id="recent-sales">
+            <p class="text-muted">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3 style="margin-top:0;">Recent Purchases</h3>
+        <div id="recent-purchases">
+          <p class="text-muted">Loading...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/layout.js"></script>
+  <script>
+    requireAuth();
+    renderLayout({ title: "Dashboard", active: "/dashboard.html" });
+  </script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

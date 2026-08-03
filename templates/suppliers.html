@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suppliers — Wholesale Management System</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <main class="main-content">
+    <div class="page-body">
+      <div class="page-header">
+        <div>
+          <h2>Suppliers</h2>
+          <p>Manage the vendors you purchase stock from.</p>
+        </div>
+        <button class="btn btn-primary" id="add-supplier-btn">+ Add Supplier</button>
+      </div>
+
+      <div id="page-alert" class="alert"></div>
+
+      <div class="toolbar">
+        <input type="text" id="search-input" placeholder="Search by name, company, or phone..." />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Company</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Opening Balance</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="suppliers-tbody">
+            <tr class="loading-row"><td colspan="6">Loading suppliers...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="supplier-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Supplier</h3>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-alert" class="alert"></div>
+        <form id="supplier-form">
+          <input type="hidden" id="supplier-id" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="supplier-name">Name *</label>
+              <input type="text" id="supplier-name" required />
+            </div>
+            <div class="form-group">
+              <label for="supplier-company">Company Name</label>
+              <input type="text" id="supplier-company" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="supplier-phone">Phone</label>
+              <input type="tel" id="supplier-phone" />
+            </div>
+            <div class="form-group">
+              <label for="supplier-email">Email</label>
+              <input type="email" id="supplier-email" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="supplier-address">Address</label>
+            <textarea id="supplier-address" rows="2"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="supplier-gst">GST Number</label>
+              <input type="text" id="supplier-gst" />
+            </div>
+            <div class="form-group">
+              <label for="supplier-opening-balance">Opening Balance</label>
+              <input type="number" id="supplier-opening-balance" step="0.01" value="0" />
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" id="modal-save-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/layout.js"></script>
+  <script>
+    requireAuth(["admin", "manager"]);
+    renderLayout({ title: "Suppliers", active: "/suppliers.html" });
+  </script>
+  <script src="/static/js/suppliers.js"></script>
+</body>
+</html>

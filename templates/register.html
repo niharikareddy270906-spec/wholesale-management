@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Wholesale Management System</title>
+  <link rel="stylesheet" href="/static/css/auth.css" />
+</head>
+<body>
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-brand-icon">W</div>
+      <div class="auth-brand-text">
+        <h1>Wholesale Manager</h1>
+        <p>Business Management System</p>
+      </div>
+    </div>
+
+    <h2>Create your account</h2>
+    <p class="auth-subtitle">Get started managing your wholesale business.</p>
+
+    <div id="register-alert" class="alert"></div>
+
+    <form id="register-form" novalidate>
+      <div class="form-group">
+        <label for="full_name">Full name</label>
+        <input type="text" id="full_name" name="full_name" placeholder="Jane Doe" autocomplete="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="username" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel" />
+        </div>
+
+        <div class="form-group">
+          <label for="role">Role</label>
+          <select id="role" name="role">
+            <option value="admin">Admin</option>
+            <option value="manager">Manager</option>
+            <option value="sales_staff" selected>Sales Staff</option>
+            <option value="inventory_staff">Inventory Staff</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="At least 6 characters" autocomplete="new-password" required />
+        </div>
+
+        <div class="form-group">
+          <label for="confirm_password">Confirm password</label>
+          <input type="password" id="confirm_password" name="confirm_password" placeholder="Repeat password" autocomplete="new-password" required />
+        </div>
+      </div>
+
+      <button type="submit" class="btn" id="register-submit">Create Account</button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="/login.html">Sign in</a>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/register.js"></script>
+</body>
+</html>
